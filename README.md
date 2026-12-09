@@ -55,7 +55,12 @@ These observables are then used in likelihood analyses within Cobaya.
 
 ## Files Description
 - **cobaya_mcmc.py**: This script contains the core MCMC analysis code utilizing the Cobaya library.
-- **plot.ipynb**: A Jupyter notebooks for visualizing results of the cosmological models.
+- **analysis/**: Jupyter notebooks for analysing the MCMC chains, one per model:
+  - `lcdm.ipynb`, `cpl.ipynb`, `quintessence.ipynb`: triangle plots, χ²_min / AIC / BIC and parameter constraints for each model.
+  - `model_comparison.ipynb`: compares two models (ΛCDM vs quintessence by default) with information criteria and overlaid posteriors.
+  - `cosmods_analysis.py`: shared settings and helpers (datasets, data-point counts, model parameters, plotting).
+
+  The notebooks read chains from `chains/<model>/<model>_<dataset>.1.txt` (e.g. `chains/lcdm/lcdm_set1_PP_CMB_DESI.1.txt`). If your chains are elsewhere, set the environment variable `COSMODS_CHAINS_DIR=/path/to/chains` instead of editing code. Figures and tables are saved to `results/<model>/`.
 - **model.py**: The cosmological model is implimented here.
 - **README.md**: A comprehensive documentation file for the project.
 
@@ -80,6 +85,7 @@ These observables are then used in likelihood analyses within Cobaya.
 - cobaya
 - matplotlib
 - numpy
+- getdist
 - pandas
 
 ## Citation
